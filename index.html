@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Atlas — Carte de Voyage</title>
+  <meta name="theme-color" content="#f5f3ef" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Atlas" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <link rel="icon" type="image/png" href="icon-512.png" />
+  <!-- Police moderne -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Écran d'accueil -->
+  <section id="home-screen" class="home-screen">
+    <!-- Ampoule suspendue interactive en haut à gauche -->
+    <button id="lamp-toggle" class="lamp-control" aria-label="Changer le thème clair ou sombre" title="Tirer pour allumer ou éteindre">
+      <svg class="lamp-svg" viewBox="0 0 64 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Fil -->
+        <line x1="32" y1="0" x2="32" y2="54" class="lamp-cord" stroke-width="2" />
+        <!-- Douille -->
+        <rect x="24" y="54" width="16" height="14" rx="4" class="lamp-socket" />
+        <line x1="25" y1="60" x2="39" y2="60" class="lamp-socket-line" stroke-width="1.5" />
+        <line x1="25" y1="64" x2="39" y2="64" class="lamp-socket-line" stroke-width="1.5" />
+        <!-- Halo lumineux (visible en mode clair) -->
+        <circle cx="32" cy="88" r="30" class="lamp-glow" />
+        <!-- Verre de l'ampoule -->
+        <path d="M24 68H40C40 73 45 77 45 86C45 93.18 39.18 99 32 99C24.82 99 19 93.18 19 86C19 77 24 73 24 68Z" class="lamp-bulb" />
+        <!-- Filament -->
+        <path d="M28 86L30.5 79L32 84L33.5 79L36 86" class="lamp-filament" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <div class="home-content">
+      <span class="home-eyebrow">Carnet de bord interactif</span>
+      <h1 class="home-title">Atlas</h1>
+      <p class="home-subtitle">
+        Suivez les pays et les villes que vous avez visités, où vous vivez et vos prochaines destinations.
+      </p>
+      <button id="btn-voyager" class="btn-primary">Voyager</button>
+    </div>
+  </section>
+
+  <!-- Écran Carte -->
+  <section id="map-screen" class="map-screen hidden">
+    <header class="app-header">
+      <div class="header-top">
+        <div class="header-left">
+          <button id="btn-back-home" class="btn-ghost" aria-label="Retour à l'accueil">Accueil</button>
+          <span class="header-divider"></span>
+          <h2 class="brand-title">Atlas</h2>
+        </div>
+        <button id="btn-theme-mini" class="btn-theme-mini" aria-label="Basculer le thème">Clair</button>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="city-search-input" placeholder="Rechercher une ville..." autocomplete="off" />
+        <button id="city-search-btn" aria-label="Rechercher">Chercher</button>
+      </div>
+      <div id="search-results" class="search-results hidden"></div>
+
+      <div class="legend">
+        <span class="legend-item"><span class="dot lived"></span>J'y vis</span>
+        <span class="legend-item"><span class="dot visited"></span>Visité</span>
+        <span class="legend-item"><span class="dot wishlist"></span>À visiter</span>
+      </div>
+    </header>
+
+    <main id="map-wrapper" class="map-wrapper">
+      <div id="map"></div>
+    </main>
+  </section>
+
+  <!-- Fiche pays ou ville -->
+  <div id="info-modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="close-modal" class="close-btn" aria-label="Fermer">&times;</button>
+      <span id="modal-type" class="modal-tag">Pays</span>
+      <h2 id="modal-title">Nom du lieu</h2>
+
+      <div class="status-buttons">
+        <button class="status-btn" data-status="lived">J'y vis</button>
+        <button class="status-btn" data-status="visited">Visité</button>
+        <button class="status-btn" data-status="wishlist">À visiter</button>
+        <button class="status-btn clear-btn" data-status="none">Effacer</button>
+      </div>
+
+      <div id="photos-section" class="photos-section hidden">
+        <h3>Photos de voyage</h3>
+        <label class="upload-label">
+          Ajouter des photos
+          <input type="file" id="photo-input" accept="image/*" multiple hidden />
+        </label>
+        <div id="photo-gallery" class="photo-gallery"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visionneuse plein écran -->
+  <div id="lightbox" class="modal hidden">
+    <div class="lightbox-content">
+      <button id="close-lightbox" class="close-btn" aria-label="Fermer">&times;</button>
+      <img id="lightbox-img" src="" alt="Photo de voyage" />
+    </div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
